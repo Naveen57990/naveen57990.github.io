@@ -121,6 +121,13 @@
     });
 
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        gsap.set('.page-transition', { scaleY: 0 });
+        ScrollTrigger.refresh();
+      }
+    });
   } else {
     showContentWithoutGsap();
     document.querySelectorAll('[data-count]').forEach((counter) => {
